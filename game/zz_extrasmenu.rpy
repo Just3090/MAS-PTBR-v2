@@ -368,7 +368,7 @@ screen mas_extramenu_area():
 
 
         frame:
-            area (195, 450, 80, 255)
+            area (195, 450, 120, 255)
             style "mas_extra_menu_frame"
             has vbox
             spacing 2
@@ -380,9 +380,9 @@ screen mas_extramenu_area():
             textbutton _("Redefinir"):
                 style "mas_adjustable_button"
                 selected False
-                xsize 72
+                xsize 110
                 ysize 35
-                xalign 0.3
+                xalign 0.5
                 action SetField(store.mas_sprites, "zoom_level", store.mas_sprites.default_zoom_level)
 
 
