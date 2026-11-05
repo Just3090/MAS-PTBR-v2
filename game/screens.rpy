@@ -496,8 +496,8 @@ screen say(who, what):
 
 
 
-    if not renpy.variant("small"):
-        add SideImage() xalign (0.0 if not mas_globals.dark_mode else 2.5) yalign (1.0 if not mas_globals.dark_mode else 2.5)
+    # if not renpy.variant("small"):
+    #     add SideImage() xalign (0.0 if not mas_globals.dark_mode else 2.5) yalign (1.0 if not mas_globals.dark_mode else 2.5)
 
     use quick_menu
 
@@ -751,6 +751,8 @@ screen quick_menu():
 
             textbutton _("Configurações") action Function(_mas_quick_menu_cb, "preferences")
 
+            textbutton _("Ocultar") action HideInterface()
+
 
 
 
@@ -885,7 +887,7 @@ screen fake_main_menu():
         if store.mas_submod_utils.submod_map:
             textbutton _("Submods")
 
-        textbutton _("Teclas de Atalho")
+        textbutton _("Atalhos")
 
         if renpy.variant("pc"):
 
@@ -919,7 +921,7 @@ screen navigation():
     vbox:
         style_prefix "navigation"
 
-        xpos gui.navigation_xpos
+        xpos gui.navigation_xpos -35
         yalign 0.8
 
         spacing gui.navigation_spacing
@@ -946,6 +948,8 @@ screen navigation():
 
         textbutton _("Configurações") action [ShowMenu("preferences"), SensitiveIf(renpy.get_screen("preferences") == None)]
 
+        textbutton _("Acessibilidade") action [ShowMenu("accessibility"), SensitiveIf(renpy.get_screen("accessibility") == None)]
+
         if store.mas_submod_utils.submod_map:
             textbutton _("Submods") action [ShowMenu("submods"), SensitiveIf(renpy.get_screen("submods") == None)]
 
@@ -955,7 +959,7 @@ screen navigation():
         if store.mas_api_keys.has_features():
             textbutton _("Chaves de API") action [ShowMenu("mas_apikeys"), SensitiveIf(renpy.get_screen("mas_apikeys") == None)]
 
-        textbutton _("Teclas de Atalhos") action [ShowMenu("hot_keys"), SensitiveIf(renpy.get_screen("hot_keys") == None)]
+        textbutton _("TAtalhos") action [ShowMenu("hot_keys"), SensitiveIf(renpy.get_screen("hot_keys") == None)]
 
 
 
@@ -1131,6 +1135,19 @@ screen game_menu(title, scroll=None):
 
                     has vbox
                     transclude
+
+            elif scroll == "viewporty0":
+
+                    viewport:
+                        scrollbars "vertical"
+                        mousewheel True
+                        draggable True
+                        yinitial 0.0
+
+                        side_yfill True
+
+                        vbox:
+                            transclude
 
             elif scroll == "vpgrid":
 
@@ -1433,14 +1450,14 @@ screen preferences():
     tag menu
 
 
-    if renpy.mobile:
-        $ cols = 2
-    else:
-        $ cols = 4
+    # if renpy.mobile:
+    #     $ cols = 2
+    # else:
+    $ cols = 4
 
     default tooltip = Tooltip("")
 
-    use game_menu(_("Configurações"), scroll="viewport"):
+    use game_menu(_("Configurações"), scroll="viewporty0"):
 
         vbox:
             xoffset 50
@@ -1448,13 +1465,13 @@ screen preferences():
             hbox:
                 box_wrap True
 
-                if renpy.variant("pc"):
+                # if renpy.variant("pc"):
 
-                    vbox:
-                        style_prefix "generic_fancy_check"
-                        label _("Exibição")
-                        textbutton _("Janela") action Preference("display", "window")
-                        textbutton _("Tela Cheia") action Preference("display", "fullscreen")
+                vbox:
+                    style_prefix "generic_fancy_check"
+                    label _("Exibição")
+                    textbutton _("Janela") action Preference("display", "window")
+                    textbutton _("Tela Cheia") action Preference("display", "fullscreen")
 
 
 
@@ -1469,9 +1486,9 @@ screen preferences():
                     label _("Gráficos")
 
 
-                    textbutton _("Renderizador"):
-                        style "check_button"
-                        action Function(renpy.call_in_new_context, "mas_gmenu_start")
+                    # textbutton _("Renderizador"):
+                    #     style "check_button"
+                    #     action Function(renpy.call_in_new_context, "mas_gmenu_start")
 
                     textbutton _("Sem Animações") action ToggleField(persistent, "_mas_disable_animations")
 
@@ -1488,18 +1505,18 @@ screen preferences():
                     style_prefix "generic_fancy_check"
                     label _("Gameplay")
                     if not main_menu:
-                        if persistent._mas_unstable_mode:
-                            if store.mas_utils.is_ver_stable(config.version):
-                                textbutton _("Instável"):
-                                    action SetField(persistent, "_mas_unstable_mode", False)
-                                    selected persistent._mas_unstable_mode
-                            else:
-                                textbutton _("Instável"):
-                                    style "generic_fancy_check_button_disabled"
-                                    text_style "generic_fancy_check_button_disabled_text"
-                                    action SetField(persistent, "_mas_unstable_mode", True)
-                                    selected True
-                                    hovered tooltip.Action(layout.MAS_TT_UNSTABLE_DISABLED)
+                        # if persistent._mas_unstable_mode:
+                        #     if store.mas_utils.is_ver_stable(config.version):
+                        #         textbutton _("Instável"):
+                        #             action SetField(persistent, "_mas_unstable_mode", False)
+                        #             selected persistent._mas_unstable_mode
+                        #     else:
+                        #         textbutton _("Instável"):
+                        #             style "generic_fancy_check_button_disabled"
+                        #             text_style "generic_fancy_check_button_disabled_text"
+                        #             action SetField(persistent, "_mas_unstable_mode", True)
+                        #             selected True
+                        #             hovered tooltip.Action(layout.MAS_TT_UNSTABLE_DISABLED)
 
                         else:
                             textbutton _("Instável"):
@@ -1651,17 +1668,17 @@ screen preferences():
                         action Preference("all mute", "toggle")
 
 
-            hbox:
+            # hbox:
 
 
-                if not main_menu:
-                    textbutton _("Atualizar Versão"):
-                        action Function(renpy.call_in_new_context, 'forced_update_now')
-                        style "navigation_button"
+            #     if not main_menu:
+            #         textbutton _("Atualizar Versão"):
+            #             action Function(renpy.call_in_new_context, 'forced_update_now')
+            #             style "navigation_button"
 
-                textbutton _("Importar dados salvos do DDLC"):
-                    action Function(renpy.call_in_new_context, 'import_ddlc_persistent_in_settings')
-                    style "navigation_button"
+            #     textbutton _("Importar dados salvos do DDLC"):
+            #         action Function(renpy.call_in_new_context, 'import_ddlc_persistent_in_settings')
+            #         style "navigation_button"
 
 
     text tooltip.value:

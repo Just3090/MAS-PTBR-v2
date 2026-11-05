@@ -264,6 +264,7 @@ label bye_leaving_already:
     m 1eka "É tão triste quando você precisa ir..."
     m 3eua "Volte assim que puder, tá bom?"
     m 3hua "Eu te amo muito, [player]. Se cuida!"
+    $ masl_schedule_farewell_notification("bye_leaving_already")
     return 'quit'
 
 init python:
@@ -290,6 +291,7 @@ label bye_goodbye:
 
         m 6ckc "..."
 
+    $ masl_schedule_farewell_notification("bye_goodbye")
     return 'quit'
 
 init python:
@@ -305,6 +307,7 @@ init python:
 
 label bye_sayanora:
     m 1hua "Sayonara, [mas_get_player_nickname()]~"
+    $ masl_schedule_farewell_notification("bye_sayanora")
     return 'quit'
 
 init python:
@@ -320,6 +323,7 @@ init python:
 
 label bye_farewellfornow:
     m 1eka "Adeus por enquanto, [mas_get_player_nickname()]~"
+    $ masl_schedule_farewell_notification("bye_farewellfornow")
     return 'quit'
 
 init python:
@@ -336,6 +340,7 @@ init python:
 label bye_untilwemeetagain:
     m 2eka "'{i}Despedidas não são para sempre, Despedidas não são o fim. Significa apenas que vou sentir sua falta, Até nos vermos novamente.{/i}'"
     m "Ehehe, até lá, [mas_get_player_nickname()]!"
+    $ masl_schedule_farewell_notification("bye_untilwemeetagain")
     return 'quit'
 init python:
     addEvent(
@@ -352,6 +357,7 @@ init python:
 label bye_take_care:
     m 1eua "Não se esqueça que eu sempre vou te amar, [mas_get_player_nickname()]~"
     m 1hub "Se cuida!"
+    $ masl_schedule_farewell_notification("bye_take_care")
     return 'quit'
 
 init python:
@@ -372,6 +378,7 @@ label bye_leaving_already_2:
     m 3hubsa "Eu te amo muito, [player]!"
     show monika 5hubsb zorder MAS_MONIKA_Z at t11 with dissolve_monika
     m 5hubsb "Nunca se esqueça disso!"
+    $ masl_schedule_farewell_notification("bye_leaving_already_2")
     return 'quit'
 
 init python:
@@ -429,6 +436,7 @@ label bye_going_to_sleep:
 
 
 
+    $ masl_schedule_farewell_notification("bye_going_to_sleep")
     return 'quit'
 
 init python:
@@ -486,6 +494,7 @@ label bye_prompt_to_class:
 
     $ persistent._mas_greeting_type = store.mas_greetings.TYPE_SCHOOL
     $ persistent._mas_greeting_type_timeout = datetime.timedelta(hours=20)
+    $ masl_schedule_farewell_notification("bye_prompt_to_class")
     return 'quit'
 
 init python:
@@ -543,6 +552,7 @@ label bye_prompt_to_work:
 
     $ persistent._mas_greeting_type = store.mas_greetings.TYPE_WORK
     $ persistent._mas_greeting_type_timeout = datetime.timedelta(hours=20)
+    $ masl_schedule_farewell_notification("bye_prompt_to_work")
     return 'quit'
 
 init python:
@@ -772,6 +782,7 @@ label bye_prompt_sleep:
 
     $ persistent._mas_greeting_type_timeout = datetime.timedelta(hours=13)
     $ persistent._mas_greeting_type = store.mas_greetings.TYPE_SLEEP
+    $ masl_schedule_farewell_notification("bye_prompt_sleep")
     return 'quit'
 
 
@@ -837,6 +848,7 @@ label bye_prompt_sleep_goodnight_kiss(chance=3):
 
         return got_goodnight_kiss
 
+    $ masl_schedule_farewell_notification("bye_prompt_sleep_goodnight_kiss")
     return None
 
 init python:
@@ -860,6 +872,7 @@ label bye_illseeyou:
 
     m 1eua "Te vejo [dlg_var], [player]."
     m 3kua "Não se esqueça de mim, tudo bem?"
+    $ masl_schedule_farewell_notification("bye_illseeyou")
     return 'quit'
 
 init python:
@@ -893,6 +906,7 @@ label bye_haveagoodday:
     else:
 
         m 6ckc "..."
+    $ masl_schedule_farewell_notification("bye_haveagoodday")
     return 'quit'
 
 init python:
@@ -929,6 +943,7 @@ label bye_enjoyyourafternoon:
 
         m 6ckc "..."
 
+    $ masl_schedule_farewell_notification("bye_enjoyyourafternoon")
     return 'quit'
 
 init python:
@@ -965,6 +980,7 @@ label bye_goodevening:
 
         m 6ckc "..."
 
+    $ masl_schedule_farewell_notification("bye_goodevening")
     return 'quit'
 
 init python:
@@ -1018,6 +1034,7 @@ label bye_goodnight:
     else:
 
         m 6ckc "..."
+    $ masl_schedule_farewell_notification("bye_goodnight")
     return 'quit'
 
 
@@ -1140,6 +1157,7 @@ label bye_long_absence:
             m "Só lembre que estarei aqui esperando por você."
             m 2hua "Me deixe orgulhosa, [player]!"
             $ persistent._mas_greeting_type = store.mas_greetings.TYPE_LONG_ABSENCE
+            $ masl_schedule_farewell_notification("bye_long_absence")
             return 'quit'
         "Não.":
             $ mas_absence_counter = True
@@ -1158,6 +1176,7 @@ label bye_long_absence_2:
     m 1eka "Mas lembre que estarei sempre aqui esperando e pronta para te apoiar, [mw] [que] [player]."
     m "Volte para mim assim que puder... certo?"
     $ persistent._mas_greeting_type = store.mas_greetings.TYPE_LONG_ABSENCE
+    $ masl_schedule_farewell_notification("bye_long_absence_2")
     return 'quit'
 
 init python:
@@ -1309,6 +1328,7 @@ label bye_going_somewhere_leavemenu:
 
                 m 2tfd "...Tá."
 
+            $ masl_schedule_farewell_notification("bye_going_somewhere")
             return "quit"
         "Não.":
 
@@ -1413,6 +1433,7 @@ label bye_prompt_game:
     $ persistent._mas_greeting_type = store.mas_greetings.TYPE_GAME
 
     $ persistent._mas_greeting_type_timeout = datetime.timedelta(days=1)
+    $ masl_schedule_farewell_notification("bye_prompt_game")
     return 'quit'
 
 init python:
@@ -1665,6 +1686,7 @@ label bye_prompt_eat:
 
 
 
+    $ masl_schedule_farewell_notification("bye_prompt_eat")
     return 'quit'
 
 label bye_dinner_noon_to_mn:
@@ -1711,6 +1733,7 @@ label bye_prompt_housework:
         m 6ckc "..."
     $ persistent._mas_greeting_type = store.mas_greetings.TYPE_CHORES
     $ persistent._mas_greeting_type_timeout = datetime.timedelta(hours=5)
+    $ masl_schedule_farewell_notification("bye_prompt_housework")
     return 'quit'
 
 init python:
@@ -1736,6 +1759,7 @@ label bye_prompt_restart:
 
     $ persistent._mas_greeting_type_timeout = datetime.timedelta(minutes=20)
     $ persistent._mas_greeting_type = store.mas_greetings.TYPE_RESTART
+    $ masl_schedule_farewell_notification("bye_prompt_restart")
     return 'quit'
 
 init python:
@@ -1774,6 +1798,7 @@ label bye_prompt_workout:
 
     $ persistent._mas_greeting_type_timeout = datetime.timedelta(hours=4)
     $ persistent._mas_greeting_type = store.mas_greetings.TYPE_WORKOUT
+    $ masl_schedule_farewell_notification("bye_prompt_workout")
     return 'quit'
 
 init python:
@@ -1810,6 +1835,7 @@ label bye_going_shopping:
 
     $ persistent._mas_greeting_type_timeout = datetime.timedelta(hours=8)
     $ persistent._mas_greeting_type = store.mas_greetings.TYPE_SHOPPING
+    $ masl_schedule_farewell_notification("bye_going_shopping")
     return 'quit'
 
 init python:
@@ -1867,5 +1893,6 @@ label bye_prompt_hangout:
 
     $ persistent._mas_greeting_type_timeout = datetime.timedelta(hours=8)
     $ persistent._mas_greeting_type = store.mas_greetings.TYPE_HANGOUT
+    $ masl_schedule_farewell_notification("bye_prompt_hangout")
     return "quit"
 # Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc

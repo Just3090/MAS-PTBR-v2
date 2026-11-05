@@ -792,10 +792,8 @@ init -97 python in mas_sprites:
     FLT_SUNSET = "sunset"
 
 
-    IDENTITY_MATRIX = store.im.matrix.identity()
-
     FILTERS = {
-        FLT_DAY: IDENTITY_MATRIX,
+        FLT_DAY: store.im.matrix.identity(),
         FLT_NIGHT: store.im.matrix.tint(0.59, 0.49, 0.55),
         FLT_SUNSET: store.im.matrix.tint(0.93, 0.82, 0.78),
     }
@@ -967,7 +965,58 @@ init -96 python:
 
 init -2 python in mas_sprites:
 
+    EXPERIMENTAL_LIVE_COMPOSITE = True
+    EXPERIMENTAL_USE_FLATTEN = True
 
+    def set_experimental_live_composite(enable=True, use_flatten=True):
+        """
+        Toggles (experimental) LiveComposite rendering and clears caches.
+
+        IN:
+            enable - True to enable LiveComposite rendering, False for im.Composite
+                (Default: True)
+            use_flatten - True to wrap composites in Flatten()
+                (Default: True)
+        """
+        global EXPERIMENTAL_LIVE_COMPOSITE, EXPERIMENTAL_USE_FLATTEN
+        EXPERIMENTAL_LIVE_COMPOSITE = enable
+        EXPERIMENTAL_USE_FLATTEN = use_flatten
+        _clear_caches()
+
+    def _make_live_composite(size, comp_args, flt, use_flatten=True):
+        """
+        Builds a LiveComposite for the given components and filter.
+        If flt is not FLT_DAY, applies im.MatrixColor to each component.
+        Optionally wraps in Flatten().
+
+        IN:
+            size - (width, height) tuple
+            comp_args - list/tuple of alternating (pos, image_path/displayable)
+            flt - filter string
+            use_flatten - boolean, whether to wrap in Flatten()
+                (Default: True)
+
+        RETURNS: Displayable (Flatten(LiveComposite) or LiveComposite)
+        """
+        if flt == FLT_DAY:
+            comp = store.LiveComposite(size, *comp_args)
+        else:
+            flt_matrix = FILTERS.get(flt, None)
+            if flt_matrix is not None:
+                filtered_args = []
+                for pos, item in zip(comp_args[0::2], comp_args[1::2]):
+                    filtered_args.append(pos)
+                    if isinstance(item, (basestring, renpy.display.im.ImageBase)):
+                        filtered_args.append(store.im.MatrixColor(item, flt_matrix))
+                    else:
+                        filtered_args.append(item)
+                comp = store.LiveComposite(size, *filtered_args)
+            else:
+                comp = store.LiveComposite(size, *comp_args)
+
+        if use_flatten:
+            comp = renpy.display.layout.Flatten(comp)
+        return comp
 
 
 
@@ -1343,11 +1392,28 @@ init -2 python in mas_sprites:
                 ))
         
         
-        img_comp = store.im.Composite(*arm_comp_args)
-        if len(hl_comp_args) > 1:
-            hl_comp = store.im.Composite(*hl_comp_args)
+        if EXPERIMENTAL_LIVE_COMPOSITE:
+            img_comp = _make_live_composite(
+                arm_comp_args[0],
+                arm_comp_args[1:],
+                flt,
+                EXPERIMENTAL_USE_FLATTEN
+            )
+            if len(hl_comp_args) > 1:
+                hl_comp = _make_live_composite(
+                    hl_comp_args[0],
+                    hl_comp_args[1:],
+                    FLT_DAY,
+                    EXPERIMENTAL_USE_FLATTEN
+                )
+            else:
+                hl_comp = None
         else:
-            hl_comp = None
+            img_comp = store.im.Composite(*arm_comp_args)
+            if len(hl_comp_args) > 1:
+                hl_comp = store.im.Composite(*hl_comp_args)
+            else:
+                hl_comp = None
         
         
         rk_list.append((img_key, CID_ARMS, img_comp, hl_comp))
@@ -1421,6 +1487,10 @@ init -2 python in mas_sprites:
         img_cache = _gc(cid)
         if key in img_cache:
             return img_cache[key]
+
+        if not isinstance(img_base, renpy.display.im.ImageBase):
+            img_cache[key] = img_base
+            return img_base
         
         
         new_im = _gen_im(flt, img_base)
@@ -1452,33 +1522,41 @@ init -2 python in mas_sprites:
         """
         img_key, cid, img_base, hl_base = render_key
         if cid == CID_DYNAMIC:
-            
+            # add the img and hl directly
             if img_base is not None:
                 render_list.append(img_base)
             if hl_base is not None:
                 render_list.append(hl_base)
-            
+
             return
-        
+
         img_cache = _gc(cid)
         hl_key = _hlify(img_key, cid)
         if img_key in img_cache:
-            render_list.append(img_base)
-            
-            
-            
-            
+            if img_base is not None:
+                render_list.append(img_base)
+            elif img_cache[img_key] is not None:
+                render_list.append(img_cache[img_key])
+
+            # check for highlight
+            # NOTE: if the img key exists in the cache, then we know for sure
+            #   that the highlight must be in the cache already
             hl_base = _gc(CID_HL).get(hl_key, None)
             if hl_base is not None:
                 render_list.append(hl_base)
             return
-        
-        
+
+        if not isinstance(img_base, renpy.display.im.ImageBase):
+            img_cache[img_key] = img_base
+            render_list.append(img_base)
+            return
+
+        # otherwise, we need to generate the im (and maybe hl) and cache it
         new_im = _gen_im(flt, img_base)
         img_cache[img_key] = new_im
         render_list.append(new_im)
-        
-        
+
+        # check for highlight
         _gc(CID_HL)[hl_key] = hl_base
         if hl_base is not None:
             render_list.append(hl_base)
@@ -1544,14 +1622,10 @@ init -2 python in mas_sprites:
 
         RETURNS: generated render key
         """
-        
-        
-        matrix = FILTERS[flt]
-        if matrix is IDENTITY_MATRIX:
-            
+        if EXPERIMENTAL_LIVE_COMPOSITE and flt == FLT_DAY:
             return img_base
-        
-        return store.im.MatrixColor(img_base, matrix)
+
+        return store.im.MatrixColor(img_base, FILTERS[flt])
 
 
     def _hlify(key, cid):
@@ -2248,10 +2322,20 @@ init -2 python in mas_sprites:
             ))
         
         
+        if EXPERIMENTAL_LIVE_COMPOSITE:
+            face_comp = _make_live_composite(
+                (1280, 850),
+                img_str_list,
+                flt,
+                EXPERIMENTAL_USE_FLATTEN
+            )
+        else:
+            face_comp = store.im.Composite((1280, 850), *img_str_list)
+
         rk_list.append((
             img_key,
             CID_FACE,
-            store.im.Composite((1280, 850), *img_str_list),
+            face_comp,
             None
         ))
 
@@ -2450,19 +2534,19 @@ init -2 python in mas_sprites:
         if img_key in _gc(CID_TC):
             rk_list.append((img_key, CID_TC, None, None))
             return
-        
-        
+
+        # otherwise, we need to create the table sprite
         table_list = (
             T_MAIN,
             PREFIX_TABLE,
             tablechair.table,
             FILE_EXT,
         )
-        
-        
+
+        # highlight is determined by shadow
         if show_shadow:
-            
-            
+
+            # need to make shadow
             shdw_list = (
                 T_MAIN,
                 PREFIX_TABLE,
@@ -2471,33 +2555,41 @@ init -2 python in mas_sprites:
                 FILE_EXT,
             )
             shdw_str = "".join(shdw_list)
-            
-            
+
+            # determine highlight
             hl_img = _bhli(
                 shdw_list,
                 store.MASHighlightMap.o_fltget(tablechair.hl_map, "ts", flt)
             )
-            
+
             if hl_img is None:
-                
+                # no need to composite
                 hl_img = store.Image(shdw_str)
-            
+
             else:
-                
-                hl_img = store.im.Composite(
-                    (1280, 850),
-                    (0, 0), shdw_str,
-                    (0, 0), hl_img
-                )
-        
+                # need to composite
+                if EXPERIMENTAL_LIVE_COMPOSITE:
+                    hl_img = _make_live_composite(
+                        (1280, 850),
+                        [(0, 0), shdw_str, (0, 0), hl_img],
+                        FLT_DAY,
+                        EXPERIMENTAL_USE_FLATTEN
+                    )
+                else:
+                    hl_img = store.im.Composite(
+                        (1280, 850),
+                        (0, 0), shdw_str,
+                        (0, 0), hl_img
+                    )
+
         else:
-            
+            # determine highlight
             hl_img = _bhli(
                 table_list,
                 store.MASHighlightMap.o_fltget(tablechair.hl_map, "t", flt)
             )
-        
-        
+
+        # add to list
         rk_list.append((
             img_key,
             CID_TC,
@@ -3443,4 +3535,4 @@ init python:
         
         
         return Transform(sprite, zoom=store.mas_sprites.value_zoom), None
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc
+

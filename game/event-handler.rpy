@@ -3322,6 +3322,8 @@ label prompt_menu:
         if mas_hasBookmarks():
             talk_menu.append((_("Favoritos"),"bookmarks"))
         talk_menu.append((_("Ei, [m_name]..."), "prompt"))
+        if renpy.android and getattr(persistent, "_masl_android_menu_enabled", True):
+            talk_menu.append((__("Menu do Android"), "android"))
         if len(repeatable_events)>0:
             talk_menu.append((_("Repetir conversa"), "repeat"))
         if _mas_getAffection() > -50:
@@ -3361,6 +3363,8 @@ label prompt_menu:
 
     elif madechoice == "goodbye":
         call mas_farewell_start
+    elif madechoice == "android":
+        call android_menu
     else:
 
         $ _return = None

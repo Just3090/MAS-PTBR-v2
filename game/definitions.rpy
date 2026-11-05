@@ -11,9 +11,11 @@ python early:
     import datetime
     import random
     import traceback
+    import gc
     from collections import defaultdict 
 
 
+    gc.set_threshold(50000, 10, 10)
     MAS_MONIKA_Z = 10
     MAS_BACKGROUND_Z = 3
 
@@ -1591,7 +1593,6 @@ python early:
             """
             
             
-            from collections import Counter
             
             
             
@@ -1746,60 +1747,40 @@ python early:
         
         @staticmethod
         def getSortedKeys(events, include_none=False):
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            if not events or len(events) == 0:
-                return []
-            
-            
-            ev_list = events.values() 
-            
-            
-            if include_none:
-                none_labels = list()
-            
-            
-            eventlabels = list()
-            for ev in ev_list:
-                
+            #
+            # Returns a list of eventlables (keys) of the given dict of events
+            # sorted by the field unlock_date. The list is sorted in
+            # chronological order (newest first). Events with an unlock_date
+            # of None are not included unless include_none is True, in which
+            # case, Nones are put after everything else
+            #
+            # IN:
+            #   events - dict of events of the following format:
+            #       eventlabel: event object
+            #   include_none - True means we include events that have None for
+            #       unlock_date int he sorted key list, False means we dont
+            #       (Default: False)
+            #
+            # RETURNS:
+            #   list of eventlabels (keys), sorted in chronological order.
+            #   OR: [] if the given events is empty or all unlock_date fields
+            #   were None and include_none is False
+
+            with_date = []
+            none_labels = []
+
+            for ev in events.itervalues():
                 if ev.unlock_date is not None:
-                    index = 0
-                    
-                    while (index < len(eventlabels)
-                            and ev.unlock_date < events[
-                                eventlabels[index]
-                            ].unlock_date):
-                        index += 1
-                    eventlabels.insert(index, ev.eventlabel)
-                
-                elif include_none: 
+                    with_date.append(ev)
+                elif include_none:
                     none_labels.append(ev.eventlabel)
-            
+
+            with_date.sort(key=lambda x: x.unlock_date, reverse=True)
+            eventlabels = [ev.eventlabel for ev in with_date]
+
             if include_none:
                 eventlabels.extend(none_labels)
-            
-            
-            if len(eventlabels) == 0:
-                return []
-            
+
             return eventlabels
         
         @store.mas_utils.deprecated(should_raise=True)

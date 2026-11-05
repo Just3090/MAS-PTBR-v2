@@ -263,6 +263,10 @@ label after_load:
     $ _dismiss_pause = config.developer
     $ persistent.ghost_menu = False
     $ style.say_dialogue = style.normal
+    $ masl_apply_font_sizes()
+    $ masl_apply_scrollbar_size()
+    $ store.mas_sprites._clear_caches()
+    $ import gc; gc.collect()
 
     if anticheat != persistent.anticheat:
         stop music

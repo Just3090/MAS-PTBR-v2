@@ -221,6 +221,12 @@ init python:
         
         
         mas_globals.change_textbox = True
+
+        if "masl_apply_font_sizes" in renpy.python.store_dicts["store"]:
+            masl_apply_font_sizes(rebuild=False)
+
+        if "masl_apply_scrollbar_size" in renpy.python.store_dicts["store"]:
+            masl_apply_scrollbar_size(rebuild=False)
         
         style.rebuild()
 
@@ -681,4 +687,4 @@ init 25 python in mas_ui:
             scr.scope["flt_evs"] = _twopane_menu_search_events(search_query)
         
         renpy.restart_interaction()
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc
+
