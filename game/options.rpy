@@ -3,6 +3,7 @@
 
 
 
+default preferences.gl_powersave = False
 
 
 
