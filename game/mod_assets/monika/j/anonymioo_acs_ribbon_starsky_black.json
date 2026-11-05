@@ -1,0 +1,25 @@
+{
+    "__author": "anonymioo",
+    "version": 3,
+    "type": 0,
+    "name": "anonymioo_ribbon_starsky_black",
+    "img_sit": "anonymioo_ribbon_starsky_black",
+    "pose_map": {
+        "default": "0",
+        "l_default": "5"
+    },
+    "rec_layer": 3,
+    "acs_type": "ribbon",
+    "stay_on_start": true,
+    "dlg_desc": "laço com tema de céu noturno",
+    "dlg_plural": false,
+    "select_info": {
+        "display_name": "Laço (céu estrelado preto)",
+        "thumb": "anonymioo_ribbon_starsky_black",
+        "group": "ribbon",
+        "select_dlg": [
+            "Um vislumbre do cosmos..."
+        ]
+    },
+    "giftname": "starryblackskyribbon"
+}

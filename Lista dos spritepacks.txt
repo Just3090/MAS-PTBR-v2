@@ -1,0 +1,140 @@
+Cosplays!
+2bcosplay - Cosplay da personagem YoRHa Nº 2 Tipo B, de NieR:Automata.
+hatsunemikucosplay - Cosplay inspirado em Hatsune Miku.
+sakuyaizayoicosplay - Cosplay inspirado em Sakuya Izayoi, de Touhou.
+tracenuniformcosplay - Uniforme de verão da Academia Tracen, de Uma Musume.
+
+Roupas!
+beigeturtlenecksweater - Suéter bege de gola alta.
+blackandwhitestripedpullover - Suéter com listras pretas e brancas.
+blueshirt - Camiseta azul.
+bluesweatervest - Colete de tricô azul.
+braletteredruffles - Top vermelho com babados.
+brownwinterjacket - Jaqueta marrom para o inverno.
+buttonupflowered - Camisa de botões com estampa floral.
+dressdarkbluesparkle - Vestido azul-escuro com brilho.
+greendress - Vestido verde.
+greenhoodie - Moletom verde com capuz.
+heartcutbikiniblack - Biquíni preto com recorte em formato de coração.
+heartcutbikinigreen - Biquíni verde com recorte em formato de coração.
+heartcutbikinipink - Biquíni rosa com recorte em formato de coração.
+heartcutbikinipurple - Biquíni roxo com recorte em formato de coração.
+heartcutbikiniwhite - Biquíni branco com recorte em formato de coração.
+heartcutbikiniyellow - Biquíni amarelo com recorte em formato de coração.
+pinkkimono - Quimono rosa.
+putonahappyfaceshirt - Camiseta com estampa de um rosto sorridente.
+resthereshirt - Camiseta com a frase “Rest Here” (“Descanse aqui”).
+shoulderlesssweater - Suéter que deixa os ombros à mostra.
+shuchiinacademyuniform - Uniforme da Academia Shuchi’in.
+sleevelessturtleneckblack - Blusa preta de gola alta e sem mangas.
+tanktop - Regata branca.
+tshirtjurassicpark - Camiseta temática de Jurassic Park.
+tshirtjurassicworld - Camiseta temática de Jurassic World.
+vcutcrossedstrapstanktopwhite - Regata branca com decote em V e alças cruzadas.
+whiteandnavybluedress - Vestido branco e azul-marinho.
+wineasymmetricalpullover - Suéter assimétrico na cor vinho.
+
+Acessórios!
+bathairclip - Presilha de cabelo com tema de morcego.
+bluebunnyscrunchie - Scrunchie azul com detalhe de coelhinho.
+cherryhairclip - Presilha de cabelo com detalhe de cereja.
+crescentmoonhairclip - Presilha de cabelo em formato de lua crescente.
+ghosthairclip - Presilha de cabelo com tema de fantasma.
+hearthairclip - Presilha de cabelo em formato de coração.
+musicnotehairclip - Presilha de cabelo em formato de colcheia.
+pearlearrings - Brincos de pérola.
+pinkflower - Acessório de cabelo em formato de flor rosa.
+blacksilverpiercings - Piercings em preto e prata.
+pumpkinhairclip - Presilha de cabelo com tema de abóbora.
+blackbow - Laço preto para o cabelo.
+
+Gargantilhas!
+chokerchainsilver - Gargantilha de corrente prateada.
+chokerdaisywhite - Gargantilha com margarida branca.
+chokeremeraldgreen - Gargantilha verde-esmeralda.
+chokerglitterbeadsilver - Gargantilha prateada com contas brilhantes.
+chokerribbonred - Gargantilha com laço vermelho.
+chokerrufflesred - Gargantilha vermelha com babados.
+chokersilkwhite - Gargantilha de seda branca.
+chokerspikedstar - Gargantilha com estrela pontiaguda.
+chokerspiralblack - Gargantilha preta com detalhe em espiral.
+chokerthreadribbon - Gargantilha feita de linha e fita.
+floweredchoker - Gargantilha com estampa floral.
+heartchoker - Gargantilha com detalhe de coração.
+simplechoker - Gargantilha de estilo simples.
+
+Colares!
+anchor_necklace - Colar com pingente de âncora.
+animalcrossing_necklace - Colar temático de Animal Crossing.
+cactus_necklace - Colar com pingente de cacto.
+goldchain_necklace - Colar de corrente dourada.
+snailshell_necklace - Colar com concha de caracol.
+star_necklace - Colar com estrela roxa.
+sunflower_necklace - Colar com pingente de girassol.
+triforce_necklace - Colar com o símbolo da Triforce, de The Legend of Zelda.
+
+Laços e fitas
+8blueribbon - Laço azul em estilo 8-bit.
+8emeraldribbon - Laço esmeralda em estilo 8-bit.
+8purpleribbon - Laço roxo em estilo 8-bit.
+8redribbon - Laço vermelho em estilo 8-bit.
+8whiteribbon - Laço branco em estilo 8-bit.
+amdekamberribbon - Laço âmbar inspirado na cor dos monitores Amdek.
+bisexualpridethemedribbon - Laço com as cores do orgulho bissexual.
+blackandwhiteribbon - Laço preto e branco.
+blueandwhitestripedribbon - Laço com listras azuis e brancas.
+bronzeribbon - Laço cor de bronze.
+brownribbon - Laço marrom.
+coffeeribbon - Laço na cor de café.
+gameboygreenribbon - Laço verde inspirado no Game Boy.
+goldribbon - Laço dourado.
+gradientribbon - Laço com cores em degradê.
+hotpinkribbon - Laço rosa-choque.
+lilacribbon - Laço lilás.
+limegreenribbon - Laço verde-limão.
+lowpolygradientribbon - Laço com degradê em estilo low-poly.
+navyblueribbon - Laço azul-marinho.
+orangeribbon - Laço laranja.
+pinkandwhitestripedribbon - Laço com listras rosas e brancas.
+rainbowgradientribbon - Laço com degradê nas cores do arco-íris.
+royalpurpleribbon - Laço roxo-real.
+skyblueribbon - Laço azul-celeste.
+starryblackskyribbon - Laço com estampa de céu estrelado escuro.
+starryredskyribbon - Laço com estampa de céu estrelado vermelho.
+supergameboygreenribbon - Laço verde inspirado no Super Game Boy.
+transgenderpridethemedribbon - Laço com as cores do orgulho trans.
+whiteonredpolkadotribbon - Laço vermelho com poás brancos.
+yellowtwinribbon - Par de laços amarelos.
+bluetwinribbon - Par de laços azuis.
+greentwinribbon - Par de laços verdes.
+pinktwinribbon - Par de laços rosas.
+miniblackribbon - Laço pequeno preto.
+minidarkpinkribbon - Laço pequeno rosa-escuro.
+minigrayribbon - Laço pequeno cinza.
+miniorangeribbon - Laço pequeno laranja.
+minipalegreenribbon - Laço pequeno verde-claro.
+minipinkribbon - Laço pequeno rosa.
+minipurpleribbon - Laço pequeno roxo.
+miniredribbon - Laço pequeno vermelho.
+miniroyalblueribbon - Laço pequeno azul-real.
+miniskyblueribbon - Laço pequeno azul-celeste.
+miniwhiteribbon - Laço pequeno branco.
+miniyellowribbon - Laço pequeno amarelo.
+stypeblackribbon - Laço preto do modelo tipo S.
+stypeblueribbon - Laço azul do modelo tipo S.
+stypedarkpurpleribbon - Laço roxo-escuro do modelo tipo S.
+stypedefribbon - Laço branco padrão do modelo tipo S.
+stypeemeraldribbon - Laço esmeralda do modelo tipo S.
+stypegrayribbon - Laço cinza do modelo tipo S.
+stypegreenribbon - Laço verde do modelo tipo S.
+stypelightpurpleribbon - Laço roxo-claro do modelo tipo S.
+stypepeachribbon - Laço pêssego do modelo tipo S.
+stypepinkribbon - Laço rosa do modelo tipo S.
+stypeplatinumribbon - Laço cor de platina do modelo tipo S.
+styperedribbon - Laço vermelho do modelo tipo S.
+styperubyribbon - Laço cor de rubi do modelo tipo S.
+stypesapphireribbon - Laço cor de safira do modelo tipo S.
+stypesilverribbon - Laço prateado do modelo tipo S.
+stypetealribbon - Laço verde-azulado do modelo tipo S.
+stypewineribbon - Laço cor de vinho do modelo tipo S.
+stypeyellowribbon - Laço amarelo do modelo tipo S.
