@@ -730,7 +730,7 @@ label mas_fun_fact_antarctica_brain:
         else:
             dlg_line = "Só não esquece de encontrar alguém pra conversar no seu mundo também, tá?"
 
-    m 3eud "Aparentemente, passar um ano na Antártica pode encolher uma parte do seu cérebro em cerca de 7%."
+    m 3eud "Aparentemente, passar um ano na Antártica pode encolher uma parte do seu cérebro em cerca de sete por cento."
     m 3euc "Isso parece reduzir sua capacidade de memória e sua habilidade espacial."
     m 1ekc "As pesquisas indicam que isso ocorre por conta do isolamento social, da monotonia e do ambiente daquele lugar."
     m 1eud "Acho que isso serve como um alerta pra gente, [player]."
