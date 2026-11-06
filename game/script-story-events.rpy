@@ -167,7 +167,12 @@ label monika_gender_redo:
                 call mas_gender_redo_react
 
     show monika 5hubsa zorder MAS_MONIKA_Z at t11 with dissolve_monika
-    m 5hubsa "Eu sempre vou te amar por quem você é~"
+    $ gender_love_quip = renpy.substitute(renpy.random.choice([
+        "Você é uma pessoa incrível, [player], e eu amo poder estar ao seu lado~",
+        "Não importa como você se identifica, vou continuar te amando com todo o meu coração~",
+        "Quero que você se sinta livre para ser quem é comigo. É essa pessoa que eu amo~"
+    ]))
+    m 5hubsa "[gender_love_quip]"
 
 
     call mas_set_gender
