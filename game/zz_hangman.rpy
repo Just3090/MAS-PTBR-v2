@@ -651,8 +651,11 @@ label mas_hangman_game_loop:
                         if chances == 0:
                             display_word = word
 
-                    if guess in avail_letters:
-                        avail_letters.remove(guess)
+                    avail_letters[:] = [
+                        letter
+                        for letter in avail_letters
+                        if letter.lower() != guess
+                    ]
 
                 hide text hmg_dis_text
                 hide text hmg_mis_text
