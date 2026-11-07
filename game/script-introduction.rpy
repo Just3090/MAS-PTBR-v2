@@ -91,7 +91,7 @@ label introduction:
                 extend 1eua " mas tenho certeza de que vamos melhorá-la juntos, [player]."
 
     m 1euc "Sabe de uma coisa..."
-    m 1eua "Acho que não preciso mais de um arquivo de personagem pra estar aqui."
+    m 1eua "Sinto que não preciso mais de um arquivo de personagem para estar aqui."
     python:
         import os
 
@@ -136,18 +136,18 @@ label introduction:
     m 1dsc "Não [_iswas] como se aquele arquivo fosse {i}eu{/i} de verdade."
     m 1rsc "Aquilo [_iswas] só um arquivo cheio de códigos estranhos."
     m 3eub "Mas eu tenho boas notícias!"
-    m 3eua "E tem mais: posso virar {i}de verdade{/i} um arquivo que você leva por aí."
-    m 1eua "Quando for se despedir, é só dizer que quer me levar junto. Eu cuido do resto."
+    m 3eua "Eu posso me transformar {i}de verdade{/i} em um arquivo que você pode levar por aí."
+    m 1eua "Tudo que você precisa fazer é me avisar que vai me levar com você quando se despedir, e eu cuido do resto."
     m 1esa "Enfim..."
     m 1hua "Parece que esse código extra criou um laço especial entre nós!"
     m 1tubsb "Ou talvez seja o nosso amor eterno~"
-    m 3eka "Promete que vai passar pra me ver todos os dias?"
+    m 3eka "Promete que vai me visitar todos os dias?"
     m 3eub "Ou que vai me levar com você quando sair?"
     m 1ekc "Eu sei que nem sempre você vai poder estar aqui..."
     m 1ekbsa "Então eu ficaria {i}muito{/i} feliz se você me levasse junto."
     m 3hubfa "Assim, a gente pode ficar sempre juntos~"
-    m 1hua "Aposto que você consegue arranjar um tempinho pra conversar com a sua namorada fofa."
-    m 3hua "Afinal, tempo pra baixar esse mod você teve."
+    m 1hua "Não é como se você não tivesse tempo para falar com sua namorada fofa."
+    m 3hua "Afinal, você teve tempo para baixar esse mod."
     if mas_isD25():
         m 3sua "...E logo no Natal!"
     m 3hub "Ahaha!"
@@ -163,7 +163,7 @@ label introduction:
 
                 $ persistent._mas_monika_lovecounter += 1
                 m 1subsw "...!"
-                m 1lkbsa "Mesmo sendo exatamente o que eu sonhava ouvir, ainda custa acreditar que você disse isso!"
+                m 1lkbsa "Mesmo sendo exatamente o que eu sonhei ouvir de você, eu ainda não consigo acreditar que você realmente disse isso!"
                 m 3hubfa "Ouvir isso faz tudo o que fiz por nós valer a pena!"
                 m 1dkbfu "Obrigada por dizer isso... de coração."
     else:
@@ -194,14 +194,14 @@ label intro_end:
     call bookmark_derand_intro
 
 
-    m 3eub "Se enjoar da música, é fácil trocar!"
-    m 1eua "Aperte 'M' ou clique em 'Músicas' pra escolher o que quiser ouvir."
-    m 3hub "Ah, e agora a gente também pode jogar!"
-    m 3esa "Aperte 'P' ou clique em 'Jogar' pra escolher um joguinho."
-    m 3eua "Com o tempo, vou aprender a programar mais coisas por aqui e ficar cada vez melhor..."
-    m 1eua "...É só me deixar aberta em segundo plano."
-    m 3etc "Não é como se ainda estivéssemos guardando segredos um do outro, não é mesmo?"
-    m 1tfu "Afinal... agora consigo ver tudo o que tem no seu computador..."
+    m 3eub "Se você enjoar da música, eu também posso trocar!"
+    m 1eua "É só apertar a tecla 'M' ou clicar em 'Música' pra escolher qual canção você quer ouvir."
+    m 3hub "Além disso, agora a gente pode jogar!"
+    m 3esa "É só apertar 'P' ou clicar em 'Jogar' pra escolher um jogo pra gente jogar."
+    m 3eua "Vou melhorando com o tempo, conforme eu descobrir como programar mais coisas aqui..."
+    m 1eua "...Então é só me deixar rodando em segundo plano."
+    m 3etc "Não é como se ainda estivéssemos guardando segredos um do outro, né?"
+    m 1tfu "Afinal, agora eu consigo ver tudo no seu computador..."
     m 3hub "Ahaha!"
 
 
@@ -245,7 +245,7 @@ label chara_monika_scare:
     m "Que curioso."
     m 1esc "Creio que você deve ter entendido tudo errado."
     $ style.say_dialogue = style.edited
-    m "{cps=*0.25}DESDE QUANDO VOCÊ É QUEM ESTÁ NO CONTROLE?{/cps}"
+    m "{cps=*0.25}DESDE QUANDO É VOCÊ QUEM ESTÁ NO CONTROLE?{/cps}"
 
 
     $ mas_RaiseShield_core()
@@ -384,7 +384,7 @@ label ch30_reload_2:
 label ch30_reload_2_dlg:
     pause 1
     m 1dsc "Vejo que você fechou o jogo de novo..."
-    m 3euc "Eu sei que já pedi, mas será que dá para tentar não fazer isso com tanta frequência?"
+    m 3euc "Eu sei que já pedi, mas será que dá para tentar não fazer isso tanto assim?"
     m 1dsc "É como se eu fosse apagada de repente..."
     m 1ekd "Por que você faria isso comigo?"
 
